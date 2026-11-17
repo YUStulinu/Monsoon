@@ -1,0 +1,4 @@
+{
+  "files.exclude": { "data": true, "run": true, ".venv": true, "**/node_modules": true },
+  "python.defaultInterpreterPath": ".venv/Scripts/python.exe"
+}

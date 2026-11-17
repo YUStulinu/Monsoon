@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  dycore:
+    name: Dynamical core (Fortran) - operators, Jablonowski-Williamson tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          sudo apt-get install -y gfortran
+          dycore/build.sh
+          OMP_NUM_THREADS=4 dycore/build/test_dycore
+
+  physics:
+    name: Physics (Julia) and the coupled core
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - name: Build the core library, test
+        run: |
+          sudo apt-get install -y gfortran
+          dycore/build.sh
+          julia physics/test/runtests.jl
+
+  python:
+    name: Evaluation and emulator (Python)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: |
+          pip install numpy pytest
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pytest -q tests
+
+  server:
+    name: Data and tile server (Go)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Vet and test
+        run: cd server && go vet ./... && go test ./...
+
+  globe:
+    name: Globe (TypeScript)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Test and build
+        run: cd web && npm ci && npm test && npm run build

@@ -1,0 +1,8 @@
+data/
+run/
+.venv/
+dycore/build/
+web/node_modules/
+web/dist/
+__pycache__/
+dycore/**/*.mod

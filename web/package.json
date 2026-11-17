@@ -1,0 +1,13 @@
+{
+  "name": "monsoon-globe",
+  "private": true,
+  "type": "module",
+  "description": "An interactive globe of Monsoon's forecasts (WebGL, tiles from the Go server)",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon Globe</title>
+<style>
+  :root { --bg: #0e1116; --panel: #171b22; --ink: #e8e8e8; --muted: #9aa0a8; --line: #2a2f38; --accent: #6ea8e0; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --bg: #eef0f3; --panel: #ffffff; --ink: #1d1d1f; --muted: #5f6368; --line: #d5d8dd; --accent: #2f5d8a; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  #globe { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  .panel { position: fixed; left: 16px; top: 16px; width: min(340px, calc(100% - 32px)); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  h1 { font-size: 1.05rem; margin: 0 0 10px; }
+  label { display: block; color: var(--muted); font-size: 0.85rem; margin: 10px 0 4px; }
+  select, input[type=range] { width: 100%; }
+  select { font: inherit; padding: 4px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+  #bar { width: 100%; height: 12px; display: block; border-radius: 2px; margin-top: 8px; }
+  .ends { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+  #value, #status { min-height: 1.4em; margin-top: 8px; font-size: 0.9rem; }
+  #status { color: var(--muted); }
+</style>
+</head>
+<body>
+<canvas id="globe" aria-label="Globe showing the selected field"></canvas>
+<div class="panel">
+  <h1>Monsoon</h1>
+  <label for="field">Field</label>
+  <select id="field"></select>
+  <label for="lead">Lead time <span id="lead-label"></span></label>
+  <input id="lead" type="range" min="0" max="20" value="0">
+  <canvas id="bar" width="300" height="12"></canvas>
+  <div class="ends"><span id="vmin"></span><span id="vmax"></span></div>
+  <div id="value">Click the globe for a value. Drag to turn, scroll to zoom.</div>
+  <div id="status"></div>
+</div>
+<script type="module" src="dist/main.js"></script>
+</body>
+</html>
