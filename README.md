@@ -102,3 +102,7 @@ python -m pytest tests && (cd server && go test ./...) && (cd web && npm test)
 ## License
 
 MIT. ERA5 data: Copernicus Climate Change Service, through WeatherBench2.
+
+---
+
+[Commit history](https://github.com/YUStulinu/Monsoon/commits/main/) · [Contributors](https://github.com/YUStulinu/Monsoon/graphs/contributors)
